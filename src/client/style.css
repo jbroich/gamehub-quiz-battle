@@ -1,0 +1,220 @@
+:root {
+  color-scheme: dark;
+  --color-bg: #11151c;
+  --color-surface: #1c222d;
+  --color-border: #66718a;
+  --color-text: #edf0f5;
+  --color-text-muted: #a7b0bf;
+  --color-accent: #8ab4f8;
+  --color-correct: #7ddc9a;
+  --color-wrong: #ff9c94;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --radius: 0.6rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+h1 {
+  margin: var(--space-4) 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: 1.1rem;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brand,
+.progress,
+[role="status"] {
+  color: var(--color-text-muted);
+}
+
+.brand {
+  margin: 0;
+  font-weight: 600;
+}
+
+.warning {
+  color: var(--color-wrong);
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Only gets the focus so that screen readers continue there. */
+h1:focus {
+  outline: none;
+}
+
+fieldset {
+  display: flex;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: var(--space-2);
+}
+
+label {
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0 var(--space-2) 0 0;
+  vertical-align: -0.2rem;
+  accent-color: var(--color-accent);
+}
+
+.players {
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.players li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.players li > :last-child {
+  flex-shrink: 0;
+}
+
+.players li:first-child {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.players li:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.players .absent {
+  color: var(--color-text-muted);
+}
+
+.players .you {
+  color: var(--color-accent);
+}
+
+.answers {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (width >= 32rem) {
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.answers button,
+.answers li {
+  align-content: center;
+  min-height: 4rem;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.answers button:enabled:hover,
+.answers .chosen {
+  border-color: var(--color-accent);
+}
+
+.answers button:disabled:not(.chosen),
+.answers .other {
+  color: var(--color-text-muted);
+}
+
+.answers .correct {
+  border-color: var(--color-correct);
+  color: var(--color-correct);
+}
+
+.answers .wrong {
+  border-color: var(--color-wrong);
+  color: var(--color-wrong);
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.countdown span {
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+progress {
+  flex: 1;
+  height: 0.6rem;
+  accent-color: var(--color-accent);
+}

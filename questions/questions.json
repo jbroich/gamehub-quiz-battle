@@ -1,0 +1,610 @@
+[
+  {
+    "topic": "Erdkunde",
+    "question": "Was ist die Hauptstadt von Australien?",
+    "answer": "Canberra",
+    "wrong": ["Sydney", "Melbourne", "Perth"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welcher Fluss fließt durch Köln?",
+    "answer": "Rhein",
+    "wrong": ["Elbe", "Donau", "Main"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Auf welchem Kontinent liegt Kenia?",
+    "answer": "Afrika",
+    "wrong": ["Asien", "Südamerika", "Ozeanien"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welcher Berg ist der höchste der Welt, gemessen über dem Meeresspiegel?",
+    "answer": "Mount Everest",
+    "wrong": ["K2", "Kilimandscharo", "Mont Blanc"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Was ist die Hauptstadt von Kanada?",
+    "answer": "Ottawa",
+    "wrong": ["Toronto", "Montreal", "Vancouver"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welcher Ozean ist der größte?",
+    "answer": "Pazifik",
+    "wrong": ["Atlantik", "Indischer Ozean", "Arktischer Ozean"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Wie viele Bundesländer hat Deutschland?",
+    "answer": "16",
+    "wrong": ["14", "15", "18"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welches Land hat auf der Landkarte die Form eines Stiefels?",
+    "answer": "Italien",
+    "wrong": ["Griechenland", "Kroatien", "Portugal"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welcher Berg ist der höchste in Deutschland?",
+    "answer": "Zugspitze",
+    "wrong": ["Watzmann", "Feldberg", "Brocken"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Was ist die Hauptstadt der Türkei?",
+    "answer": "Ankara",
+    "wrong": ["Istanbul", "Izmir", "Antalya"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "In welchem Land liegt die Inkastadt Machu Picchu?",
+    "answer": "Peru",
+    "wrong": ["Bolivien", "Chile", "Mexiko"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welcher Staat hat die kleinste Fläche der Welt?",
+    "answer": "Vatikanstadt",
+    "wrong": ["Monaco", "San Marino", "Liechtenstein"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Was ist die Hauptstadt von Norwegen?",
+    "answer": "Oslo",
+    "wrong": ["Bergen", "Stockholm", "Kopenhagen"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welches Meer liegt zwischen Europa und Afrika?",
+    "answer": "Mittelmeer",
+    "wrong": ["Schwarzes Meer", "Rotes Meer", "Ostsee"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "In welchem Land liegt die Stadt Marrakesch?",
+    "answer": "Marokko",
+    "wrong": ["Tunesien", "Ägypten", "Algerien"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Was ist die Hauptstadt von Brasilien?",
+    "answer": "Brasília",
+    "wrong": ["Rio de Janeiro", "São Paulo", "Salvador"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welche dieser Städte liegt auf zwei Kontinenten?",
+    "answer": "Istanbul",
+    "wrong": ["Athen", "Kairo", "Lissabon"]
+  },
+  {
+    "topic": "Erdkunde",
+    "question": "Welches Bundesland hat die größte Fläche?",
+    "answer": "Bayern",
+    "wrong": ["Niedersachsen", "Nordrhein-Westfalen", "Baden-Württemberg"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "In welchem Jahr fiel die Berliner Mauer?",
+    "answer": "1989",
+    "wrong": ["1987", "1990", "1991"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Wer war der erste Bundeskanzler der Bundesrepublik Deutschland?",
+    "answer": "Konrad Adenauer",
+    "wrong": ["Ludwig Erhard", "Willy Brandt", "Theodor Heuss"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "In welchem Jahr sank die Titanic?",
+    "answer": "1912",
+    "wrong": ["1905", "1918", "1923"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Wer betrat als erster Mensch den Mond?",
+    "answer": "Neil Armstrong",
+    "wrong": ["Buzz Aldrin", "Juri Gagarin", "Michael Collins"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "In welchem Jahr begann der Erste Weltkrieg?",
+    "answer": "1914",
+    "wrong": ["1912", "1916", "1918"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Wer druckte um 1450 in Mainz Bücher mit beweglichen Lettern?",
+    "answer": "Johannes Gutenberg",
+    "wrong": ["Martin Luther", "Albrecht Dürer", "Johannes Kepler"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Wer baute das Kolosseum?",
+    "answer": "Die Römer",
+    "wrong": ["Die Griechen", "Die Ägypter", "Die Perser"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Wer veröffentlichte 1517 die 95 Thesen?",
+    "answer": "Martin Luther",
+    "wrong": ["Johannes Calvin", "Ulrich Zwingli", "Thomas Müntzer"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "In welchem Jahr endete der Zweite Weltkrieg?",
+    "answer": "1945",
+    "wrong": ["1943", "1944", "1947"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Welches Land schenkte den USA die Freiheitsstatue?",
+    "answer": "Frankreich",
+    "wrong": ["Großbritannien", "Spanien", "Italien"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "In welchem Jahr begann die Französische Revolution?",
+    "answer": "1789",
+    "wrong": ["1776", "1804", "1815"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Welche Schriftzeichen verwendeten die alten Ägypter in Tempeln und Gräbern?",
+    "answer": "Hieroglyphen",
+    "wrong": ["Keilschrift", "Runen", "Kyrillische Buchstaben"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Wer war die erste Bundeskanzlerin Deutschlands?",
+    "answer": "Angela Merkel",
+    "wrong": [
+      "Ursula von der Leyen",
+      "Rita Süssmuth",
+      "Annegret Kramp-Karrenbauer"
+    ]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "In welchem Jahr erreichte Christoph Kolumbus Amerika?",
+    "answer": "1492",
+    "wrong": ["1392", "1512", "1592"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "In welchem Jahr wurde Deutschland wiedervereinigt?",
+    "answer": "1990",
+    "wrong": ["1989", "1991", "1993"]
+  },
+  {
+    "topic": "Geschichte",
+    "question": "Welche Stadt wurde im Jahr 79 beim Ausbruch des Vesuvs verschüttet?",
+    "answer": "Pompeji",
+    "wrong": ["Karthago", "Troja", "Syrakus"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welches Tier ist das größte der Welt?",
+    "answer": "Blauwal",
+    "wrong": ["Afrikanischer Elefant", "Pottwal", "Walhai"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Wie viele Beine hat eine Spinne?",
+    "answer": "8",
+    "wrong": ["6", "10", "12"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welcher Planet ist der Sonne am nächsten?",
+    "answer": "Merkur",
+    "wrong": ["Venus", "Mars", "Erde"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welches chemische Symbol hat Gold?",
+    "answer": "Au",
+    "wrong": ["Ag", "Go", "Gd"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Wie viele Planeten hat unser Sonnensystem?",
+    "answer": "8",
+    "wrong": ["7", "9", "10"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welches Landtier läuft am schnellsten?",
+    "answer": "Gepard",
+    "wrong": ["Löwe", "Gabelbock", "Windhund"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welches Gas nehmen Pflanzen bei der Fotosynthese auf?",
+    "answer": "Kohlendioxid",
+    "wrong": ["Sauerstoff", "Stickstoff", "Wasserstoff"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Wie viele Herzen hat ein Oktopus?",
+    "answer": "3",
+    "wrong": ["1", "2", "8"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welcher Planet ist der größte in unserem Sonnensystem?",
+    "answer": "Jupiter",
+    "wrong": ["Saturn", "Neptun", "Uranus"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Wie viele Zähne hat ein vollständiges Gebiss eines Erwachsenen, mit Weisheitszähnen?",
+    "answer": "32",
+    "wrong": ["28", "30", "36"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welcher dieser Vögel kann nicht fliegen?",
+    "answer": "Strauß",
+    "wrong": ["Flamingo", "Storch", "Albatros"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welche chemische Formel hat Wasser?",
+    "answer": "H₂O",
+    "wrong": ["CO₂", "O₂", "NaCl"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welches Tier baut Dämme aus Ästen?",
+    "answer": "Biber",
+    "wrong": ["Fischotter", "Dachs", "Waschbär"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Wie heißt das Junge eines Rehs?",
+    "answer": "Kitz",
+    "wrong": ["Frischling", "Fohlen", "Welpe"]
+  },
+  {
+    "topic": "Natur",
+    "question": "An welchem Baum wachsen Eicheln?",
+    "answer": "Eiche",
+    "wrong": ["Buche", "Ahorn", "Kastanie"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welches dieser Mineralien ist das härteste?",
+    "answer": "Diamant",
+    "wrong": ["Quarz", "Topas", "Gips"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Welches Vitamin bildet die Haut mithilfe von Sonnenlicht?",
+    "answer": "Vitamin D",
+    "wrong": ["Vitamin A", "Vitamin C", "Vitamin B12"]
+  },
+  {
+    "topic": "Natur",
+    "question": "Wo leben in freier Natur keine Pinguine?",
+    "answer": "In der Arktis",
+    "wrong": ["In der Antarktis", "In Südafrika", "In Neuseeland"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wer komponierte die Oper „Die Zauberflöte“?",
+    "answer": "Wolfgang Amadeus Mozart",
+    "wrong": ["Ludwig van Beethoven", "Johann Sebastian Bach", "Joseph Haydn"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wie viele Saiten hat eine klassische Gitarre?",
+    "answer": "6",
+    "wrong": ["4", "5", "7"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Aus welcher Stadt kamen die Beatles?",
+    "answer": "Liverpool",
+    "wrong": ["London", "Manchester", "Dublin"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wer führte Regie beim Film „Titanic“ von 1997?",
+    "answer": "James Cameron",
+    "wrong": ["Steven Spielberg", "Ridley Scott", "George Lucas"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wie heißt die Zauberschule, die Harry Potter besucht?",
+    "answer": "Hogwarts",
+    "wrong": ["Durmstrang", "Beauxbatons", "Narnia"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Welches Instrument hat normalerweise 88 Tasten?",
+    "answer": "Klavier",
+    "wrong": ["Akkordeon", "Kirchenorgel", "Cembalo"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Von welcher Band stammt „Bohemian Rhapsody“?",
+    "answer": "Queen",
+    "wrong": ["ABBA", "The Rolling Stones", "Pink Floyd"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Aus welchem Land kommt die Band ABBA?",
+    "answer": "Schweden",
+    "wrong": ["Norwegen", "Dänemark", "Finnland"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wer komponierte die 9. Sinfonie mit der „Ode an die Freude“?",
+    "answer": "Ludwig van Beethoven",
+    "wrong": ["Richard Wagner", "Johannes Brahms", "Franz Schubert"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wie heißt der Sohn von Mufasa in „Der König der Löwen“?",
+    "answer": "Simba",
+    "wrong": ["Scar", "Timon", "Pumbaa"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wer spielte Jack Dawson im Film „Titanic“ von 1997?",
+    "answer": "Leonardo DiCaprio",
+    "wrong": ["Brad Pitt", "Johnny Depp", "Matt Damon"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Was für ein Fisch ist Nemo in „Findet Nemo“?",
+    "answer": "Clownfisch",
+    "wrong": ["Goldfisch", "Doktorfisch", "Kugelfisch"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wer ist in „Star Wars“ der Vater von Luke Skywalker?",
+    "answer": "Anakin Skywalker",
+    "wrong": ["Obi-Wan Kenobi", "Han Solo", "Imperator Palpatine"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "In welcher Stadt spielt der Film „Ratatouille“?",
+    "answer": "Paris",
+    "wrong": ["Rom", "Marseille", "Brüssel"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Wer wurde 1983 mit „99 Luftballons“ berühmt?",
+    "answer": "Nena",
+    "wrong": ["Trio", "Ideal", "Spliff"]
+  },
+  {
+    "topic": "Film & Musik",
+    "question": "Welcher Sänger gilt als „King of Pop“?",
+    "answer": "Michael Jackson",
+    "wrong": ["Elvis Presley", "Prince", "Freddie Mercury"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wie viele Spieler einer Fußballmannschaft stehen zu Beginn auf dem Feld?",
+    "answer": "11",
+    "wrong": ["9", "10", "12"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wie lang ist ein Marathon?",
+    "answer": "42,195 Kilometer",
+    "wrong": ["40 Kilometer", "41,195 Kilometer", "45 Kilometer"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Aus wie vielen Ringen besteht das olympische Symbol?",
+    "answer": "5",
+    "wrong": ["4", "6", "7"]
+  },
+  {
+    "topic": "Sport",
+    "question": "In welcher Sportart gibt es ein „Hole-in-one“?",
+    "answer": "Golf",
+    "wrong": ["Billard", "Tennis", "Bowling"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wer gewann die Fußball-Weltmeisterschaft der Männer 2014?",
+    "answer": "Deutschland",
+    "wrong": ["Argentinien", "Brasilien", "Spanien"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Welche Sportart wird beim Turnier in Wimbledon gespielt?",
+    "answer": "Tennis",
+    "wrong": ["Golf", "Cricket", "Polo"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wie viele Pins stehen beim Bowling auf der Bahn?",
+    "answer": "10",
+    "wrong": ["8", "9", "12"]
+  },
+  {
+    "topic": "Sport",
+    "question": "In welcher Stadt fanden 1972 die Olympischen Sommerspiele statt?",
+    "answer": "München",
+    "wrong": ["Berlin", "Rom", "Montreal"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wie viele Spieler eines Basketballteams stehen gleichzeitig auf dem Feld?",
+    "answer": "5",
+    "wrong": ["4", "6", "7"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Welche Farbe hat das Trikot des Gesamtführenden bei der Tour de France?",
+    "answer": "Gelb",
+    "wrong": ["Grün", "Rosa", "Weiß"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wie oft wurde Michael Schumacher Weltmeister in der Formel 1?",
+    "answer": "7-mal",
+    "wrong": ["5-mal", "6-mal", "8-mal"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Welche Schachfigur zieht nur diagonal?",
+    "answer": "Läufer",
+    "wrong": ["Turm", "Springer", "König"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wie viele Punkte bringt ein einzelner Dartpfeil höchstens?",
+    "answer": "60",
+    "wrong": ["50", "100", "180"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Wie viele Felder hat ein Schachbrett?",
+    "answer": "64",
+    "wrong": ["49", "81", "100"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Welcher Kampfsport stammt aus Korea?",
+    "answer": "Taekwondo",
+    "wrong": ["Judo", "Karate", "Capoeira"]
+  },
+  {
+    "topic": "Sport",
+    "question": "Mit welcher Karte wird ein Spieler im Fußball direkt vom Platz gestellt?",
+    "answer": "Rote Karte",
+    "wrong": ["Gelbe Karte", "Blaue Karte", "Schwarze Karte"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Wofür steht die Abkürzung „WWW“?",
+    "answer": "World Wide Web",
+    "wrong": ["Wide World Web", "Wireless World Web", "World Web Works"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Aus wie vielen Bits besteht ein Byte?",
+    "answer": "8",
+    "wrong": ["4", "10", "16"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Wer gründete Apple zusammen mit Steve Wozniak und Ronald Wayne?",
+    "answer": "Steve Jobs",
+    "wrong": ["Bill Gates", "Tim Cook", "Mark Zuckerberg"]
+  },
+  {
+    "topic": "Technik",
+    "question": "In welcher Einheit misst man elektrische Spannung?",
+    "answer": "Volt",
+    "wrong": ["Ampere", "Watt", "Ohm"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Wer meldete 1886 einen Motorwagen zum Patent an?",
+    "answer": "Carl Benz",
+    "wrong": ["Rudolf Diesel", "Henry Ford", "Ferdinand Porsche"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Wofür steht die Abkürzung „CPU“?",
+    "answer": "Central Processing Unit",
+    "wrong": [
+      "Computer Power Unit",
+      "Central Program Utility",
+      "Control Process Unit"
+    ]
+  },
+  {
+    "topic": "Technik",
+    "question": "Welche Zahl ist im Binärsystem 101?",
+    "answer": "5",
+    "wrong": ["3", "4", "6"]
+  },
+  {
+    "topic": "Technik",
+    "question": "In welchem Jahr kam das erste iPhone auf den Markt?",
+    "answer": "2007",
+    "wrong": ["2005", "2009", "2010"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Wer entwickelte am CERN das World Wide Web?",
+    "answer": "Tim Berners-Lee",
+    "wrong": ["Linus Torvalds", "Bill Gates", "Alan Turing"]
+  },
+  {
+    "topic": "Technik",
+    "question": "In welcher Einheit misst man die elektrische Stromstärke?",
+    "answer": "Ampere",
+    "wrong": ["Volt", "Joule", "Newton"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Was misst ein Barometer?",
+    "answer": "Luftdruck",
+    "wrong": ["Luftfeuchtigkeit", "Temperatur", "Windgeschwindigkeit"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Was wandelt eine Solarzelle in Strom um?",
+    "answer": "Licht",
+    "wrong": ["Wind", "Schall", "Magnetismus"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Wofür steht die Abkürzung „USB“?",
+    "answer": "Universal Serial Bus",
+    "wrong": ["United System Bus", "Universal Storage Block", "Ultra Speed Bus"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Welches Unternehmen entwickelt das Betriebssystem Android?",
+    "answer": "Google",
+    "wrong": ["Apple", "Microsoft", "Nokia"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Wie hieß der erste künstliche Satellit?",
+    "answer": "Sputnik 1",
+    "wrong": ["Explorer 1", "Apollo 11", "Wostok 1"]
+  },
+  {
+    "topic": "Technik",
+    "question": "Welcher Motor zündet den Kraftstoff ohne Zündkerze?",
+    "answer": "Dieselmotor",
+    "wrong": ["Ottomotor", "Elektromotor", "Wankelmotor"]
+  }
+]

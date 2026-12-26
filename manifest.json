@@ -1,0 +1,16 @@
+{
+  "contractVersion": "1",
+  "id": "quiz-battle",
+  "name": "Quiz Battle",
+  "version": "1.0.0",
+  "image": "ghcr.io/jbroich/gamehub-quiz-battle:1.0.0",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "port": 8080,
+  "healthEndpoint": "/health",
+  "resources": {
+    "cpu": "250m",
+    "memory": "256Mi"
+  },
+  "maxSessionDurationMinutes": 60
+}
