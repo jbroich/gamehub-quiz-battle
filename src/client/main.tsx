@@ -13,4 +13,4 @@ void play(takeTicket(), (screen) =>
     </StrictMode>,
   ),
 );
-root.render(<App screen={{ name: "CONNECTING" }} />);
+root.render(<App screen={{ name: "CONNECTING", trouble: false }} />);

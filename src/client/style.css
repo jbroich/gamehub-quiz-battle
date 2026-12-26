@@ -63,7 +63,8 @@ ol {
   font-weight: 600;
 }
 
-.warning {
+.warning,
+.warning a {
   color: var(--color-wrong);
 }
 

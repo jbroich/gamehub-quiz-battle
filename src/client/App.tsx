@@ -5,19 +5,23 @@ import {
   type PlayerView,
   type RankedPlayer,
 } from "../shared/view.ts";
-import { post, type Screen } from "./connection.ts";
+import { lobbyUrl, post, type Screen } from "./connection.ts";
 
 type PhaseOf<Name extends Phase["name"]> = Extract<Phase, { name: Name }>;
 
 const answerSeconds = 20;
 
 export function App({ screen }: { screen: Screen }) {
+  const trouble =
+    (screen.name === "GAME" && !screen.connected) ||
+    (screen.name === "CONNECTING" && screen.trouble);
   return (
     <main>
       <p className="brand">Quiz Battle</p>
-      {screen.name === "GAME" && !screen.connected && (
+      {trouble && (
         <p className="warning" role="alert">
-          Verbindung verloren. Wir versuchen es weiter…
+          Keine Verbindung zum Spiel. Wir versuchen es weiter…{" "}
+          <a href={lobbyUrl()}>Zur Lobby</a>
         </p>
       )}
       <Content screen={screen} />
@@ -69,7 +73,7 @@ function Title({ children }: { children: ReactNode }) {
 
 function LobbyLink() {
   return (
-    <a className="button" href="/lobby">
+    <a className="button" href={lobbyUrl()}>
       Zurück zur Lobby
     </a>
   );

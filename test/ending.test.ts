@@ -181,3 +181,24 @@ test("a result that cannot be delivered is submitted again", async () => {
   game.hub.available = true;
   await expect.poll(() => game.hub.results, { timeout: 4000 }).toHaveLength(1);
 });
+
+// A phone without reception does not close its connection.
+test("a page that falls silent counts as closed", async () => {
+  const game = await startGame({ silenceMs: 400 });
+  const mia = await game.join(1);
+  const jonas = await game.join(2);
+  await mia.seesPlayers([{ present: true }, { present: true }]);
+  await vi.waitFor(
+    async () => {
+      expect((await mia.alive()).status).toBe(204);
+      game.pass(0.5);
+      expect(mia.view()?.players).toMatchObject([
+        { present: true },
+        { present: false },
+      ]);
+    },
+    { interval: 100, timeout: 4000 },
+  );
+  // Tells the page to connect again once it is back.
+  expect((await jonas.alive()).status).toBe(404);
+});

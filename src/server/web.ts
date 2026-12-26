@@ -44,23 +44,26 @@ interface Page {
   playerId: string;
   response: ServerResponse;
   sent: string;
+  lastSeen: number;
 }
 
 export function createWebServer(options: {
   config: Config;
   hub: Hub;
+  silenceMs: number;
   /** Not available until the hub named the participants. */
   quiz: () => Quiz | undefined;
 }) {
   const { config, hub } = options;
   const playerIds = new Map<string, string>();
-  const pages = new Set<Page>();
+  /** By the ID that the page chose for itself. */
+  const pages = new Map<string, Page>();
 
   /** Tells every open page what changed for its player. */
   function update(): void {
     const quiz = options.quiz();
     if (!quiz) return;
-    for (const page of pages) {
+    for (const page of pages.values()) {
       const view = quiz.viewFor(page.playerId);
       const content = withoutTime(view);
       if (content === page.sent) continue;
@@ -97,17 +100,19 @@ export function createWebServer(options: {
     response: ServerResponse,
     quiz: Quiz,
     playerId: string,
+    id: string,
   ): void {
     response.writeHead(200, {
       ...securityHeaders,
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-store",
     });
-    const page: Page = { playerId, response, sent: "" };
-    pages.add(page);
+    const page: Page = { playerId, response, sent: "", lastSeen: Date.now() };
+    pages.get(id)?.response.destroy();
+    pages.set(id, page);
     quiz.connect(playerId);
     response.on("close", () => {
-      pages.delete(page);
+      if (pages.get(id) === page) pages.delete(id);
       quiz.disconnect(playerId);
     });
   }
@@ -120,6 +125,12 @@ export function createWebServer(options: {
   ): Promise<void> {
     const body = await readJson(request);
     if (!body) return end(response, 400);
+    if (request.url === "/alive") {
+      const page = pages.get(String(body["page"]));
+      if (page?.playerId !== playerId) return end(response, 404);
+      page.lastSeen = Date.now();
+      return end(response, 204);
+    }
     const refusal =
       request.url === "/start"
         ? quiz.start(playerId, body["questionCount"])
@@ -132,33 +143,48 @@ export function createWebServer(options: {
     response: ServerResponse,
   ): Promise<void> {
     const quiz = options.quiz();
-    const route = `${request.method} ${request.url}`;
+    const [path, query] = (request.url ?? "").split("?");
+    const route = `${request.method} ${path}`;
     if (route === "GET /health") return end(response, quiz ? 200 : 503);
     if (route === "GET /lobby") {
       response.setHeader("Location", config.returnUrl);
       return end(response, 303);
     }
-    const isAction = ["POST /join", "POST /start", "POST /answer"].includes(
-      route,
-    );
+    const isAction = [
+      "POST /join",
+      "POST /start",
+      "POST /answer",
+      "POST /alive",
+    ].includes(route);
     if (!isAction && route !== "GET /events") {
-      return serveClient(request, response);
+      return serveClient(request, response, config.returnUrl);
     }
     if (!quiz) return end(response, 503);
-    // Browsers send cookies along even if another game on a sibling domain
-    // makes the request. They only leave out Origin for our own GET requests.
-    const { origin } = request.headers;
-    if (origin !== config.publicOrigin && (isAction || origin !== undefined)) {
-      return end(response, 403);
-    }
+    if (!isOwnRequest(request)) return end(response, 403);
     if (route === "POST /join") await join(request, response, quiz);
     else {
       const playerId = playerIds.get(cookieOf(request) ?? "");
       if (!playerId) return end(response, 401);
       if (isAction) await act(request, response, quiz, playerId);
-      else openPage(response, quiz, playerId);
+      else {
+        const id = new URLSearchParams(query).get("page");
+        if (!id) return end(response, 400);
+        openPage(response, quiz, playerId, id);
+      }
     }
     update();
+  }
+
+  /** Whether the request comes from our own page. Browsers send the cookie
+   * even if another game on a sibling domain makes the request. */
+  function isOwnRequest({ method, headers }: IncomingMessage): boolean {
+    if (headers.origin !== undefined) {
+      return headers.origin === config.publicOrigin;
+    }
+    // Browsers leave out Origin for our own GET requests, but also for images
+    // that another page embeds.
+    const site = headers["sec-fetch-site"];
+    return method === "GET" && (site === undefined || site === "same-origin");
   }
 
   const server = createServer((request, response) => {
@@ -169,8 +195,14 @@ export function createWebServer(options: {
     });
   });
   const keepAlive = setInterval(() => {
-    for (const { response } of pages) response.write(":\n\n");
+    for (const { response } of pages.values()) response.write(":\n\n");
   }, keepAliveMs);
+  // A device without reception does not close its connection.
+  const silenceCheck = setInterval(() => {
+    for (const { response, lastSeen } of pages.values()) {
+      if (Date.now() - lastSeen > options.silenceMs) response.destroy();
+    }
+  }, options.silenceMs / 10);
 
   return {
     update,
@@ -184,6 +216,7 @@ export function createWebServer(options: {
     close: () =>
       new Promise<void>((resolve) => {
         clearInterval(keepAlive);
+        clearInterval(silenceCheck);
         server.close(() => resolve());
         server.closeAllConnections();
       }),
@@ -226,6 +259,7 @@ async function readJson(
 async function serveClient(
   request: IncomingMessage,
   response: ServerResponse,
+  returnUrl: string,
 ): Promise<void> {
   // Only names Vite generates, so that no path leads out of the folder.
   const path = /^\/(assets\/[\w-]+\.\w+)$/.exec(request.url ?? "")?.[1];
@@ -237,6 +271,15 @@ async function serveClient(
     content = await readFile(clientFolder + file);
   } catch {
     return end(response, 404);
+  }
+  if (!path) {
+    // The page needs the address even after the hub removed this server.
+    const address = returnUrl
+      .replaceAll("&", "&amp;")
+      .replaceAll('"', "&quot;");
+    content = content
+      .toString("utf8")
+      .replace('content="/lobby"', () => `content="${address}"`);
   }
   response.writeHead(200, {
     ...securityHeaders,

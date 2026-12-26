@@ -17,7 +17,8 @@ test("two players play a whole game and return to the lobby", async ({
   for (const page of [mia, jonas]) {
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => {
-      if (message.type() === "error") errors.push(message.text());
+      const expected = message.text().includes("ERR_INTERNET_DISCONNECTED");
+      if (message.type() === "error" && !expected) errors.push(message.text());
     });
   }
 
@@ -42,6 +43,14 @@ test("two players play a whole game and return to the lobby", async ({
     if (number === 2) await jonas.reload();
     await expect(jonas.getByText(progress)).toBeVisible();
     await expectToFit(jonas);
+
+    // Without a connection, the page comes back on its own.
+    if (number === 3) {
+      await jonas.context().setOffline(true);
+      await expect(jonas.getByRole("alert")).toContainText("Verbindung");
+      await jonas.context().setOffline(false);
+      await expect(jonas.getByRole("alert")).toBeHidden();
+    }
 
     // Only with the keyboard.
     await mia
@@ -73,7 +82,10 @@ test("two players play a whole game and return to the lobby", async ({
   ]);
   await expectToFit(jonas);
 
-  await jonas.getByRole("link", { name: "Zurück zur Lobby" }).click();
+  // Leads to the lobby directly, because the hub soon removes the game.
+  const lobby = jonas.getByRole("link", { name: "Zurück zur Lobby" });
+  await expect(lobby).toHaveAttribute("href", "http://localhost:8081/");
+  await lobby.click();
   await expect(jonas).toHaveTitle("Mock hub");
   expect(errors).toEqual([]);
 });

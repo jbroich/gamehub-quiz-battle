@@ -14,6 +14,7 @@ export default defineConfig({
       "/join": game,
       "/start": game,
       "/answer": game,
+      "/alive": game,
       "/events": game,
       "/lobby": game,
     },

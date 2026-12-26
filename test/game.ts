@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, onTestFinished, vi } from "vitest";
@@ -77,7 +78,11 @@ async function startHub(playerCount: number) {
 }
 
 /** A running game whose clock only moves when the test says so. */
-export async function startGame({ players = 2, hubAvailable = true } = {}) {
+export async function startGame({
+  players = 2,
+  hubAvailable = true,
+  silenceMs = 10_000,
+} = {}) {
   const hub = await startHub(players);
   hub.available = hubAvailable;
   let now = Date.parse("2027-01-10T19:30:00Z");
@@ -92,6 +97,7 @@ export async function startGame({ players = 2, hubAvailable = true } = {}) {
     questions,
     now: () => now,
     heartbeatMs: 100,
+    silenceMs,
   });
   const address = `http://127.0.0.1:${await game.listen()}`;
   onTestFinished(() => game.close());
@@ -129,7 +135,8 @@ export async function startGame({ players = 2, hubAvailable = true } = {}) {
       cookie = response.headers.get("set-cookie")?.split(";")[0] ?? "";
     }
     const connection = new AbortController();
-    const events = await fetch(`${address}/events`, {
+    const page = randomUUID();
+    const events = await fetch(`${address}/events?page=${page}`, {
       headers: { Cookie: cookie },
       signal: connection.signal,
     });
@@ -165,6 +172,8 @@ export async function startGame({ players = 2, hubAvailable = true } = {}) {
       seesPlayers: (players: object[]) =>
         vi.waitFor(() => expect(latest?.players).toMatchObject(players)),
       disconnect: () => connection.abort(),
+      /** What the page does every few seconds. */
+      alive: () => post("/alive", { page }, { Cookie: cookie }),
       start: (count: number) =>
         post("/start", { questionCount: count }, { Cookie: cookie }),
       answer: (number: number, answer: number) =>

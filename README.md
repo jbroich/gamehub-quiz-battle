@@ -8,7 +8,7 @@ Multiplayer quiz for two to eight players, and the reference game for the GameHu
 - Everyone sees the same question with four answers for 20 seconds. The round ends early once everyone has answered. The solution stays for 5 seconds.
 - A correct answer is worth 1000 points right away and 500 at the end of the time. An answer cannot be changed.
 - Equal scores share a placement. Whoever never joined ranks last.
-- Latecomers join the current question. Reloading the page returns to the game. A lost connection counts as leaving after 5 seconds, and nobody waits for players who left.
+- Latecomers join the current question. Reloading the page returns to the game. Whoever is gone for 5 seconds counts as having left, and nobody waits for them. If a device loses its connection without closing it, the server notices after 10 more seconds.
 - The game is aborted if a single player waited for two minutes, or if nobody was there for a minute.
 
 The rules live in [`src/server/quiz.ts`](src/server/quiz.ts), the questions in [`questions/questions.json`](questions/questions.json). They are in German, like the user interface. Every question needs one correct and three wrong answers. Only add facts that are unambiguous and do not become outdated.

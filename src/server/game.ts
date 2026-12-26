@@ -9,16 +9,24 @@ export interface GameOptions {
   questions: Question[];
   now?: () => number;
   heartbeatMs?: number;
+  /** How long an open page may be silent before it counts as closed. */
+  silenceMs?: number;
 }
 
 /** One game for exactly one session. */
 export function createGame(options: GameOptions) {
-  const { config, questions, now = Date.now, heartbeatMs = 15_000 } = options;
+  const {
+    config,
+    questions,
+    now = Date.now,
+    heartbeatMs = 15_000,
+    silenceMs = 10_000,
+  } = options;
   const hub = new Hub(config);
   const closed = new AbortController();
   const { signal } = closed;
   let quiz: Quiz | undefined;
-  const web = createWebServer({ config, hub, quiz: () => quiz });
+  const web = createWebServer({ config, hub, silenceMs, quiz: () => quiz });
 
   function advance(): void {
     quiz?.advance();

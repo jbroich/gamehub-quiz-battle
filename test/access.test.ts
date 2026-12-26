@@ -44,10 +44,10 @@ describe("joining", () => {
 describe("access without a cookie is denied", () => {
   test("GET /events", async () => {
     const { address } = await startGame();
-    expect((await fetch(`${address}/events`)).status).toBe(401);
+    expect((await fetch(`${address}/events?page=1`)).status).toBe(401);
   });
 
-  test.each(["/start", "/answer"])("POST %s", async (path) => {
+  test.each(["/start", "/answer", "/alive"])("POST %s", async (path) => {
     const { post } = await startGame();
     const headers = { Cookie: "__Host-player=made-up" };
     expect((await post(path, {}, headers)).status).toBe(401);
@@ -55,18 +55,25 @@ describe("access without a cookie is denied", () => {
 });
 
 describe("other origins, such as another game, are denied", () => {
-  test.each(["/join", "/start", "/answer"])("POST %s", async (path) => {
+  const actions = ["/join", "/start", "/answer", "/alive"];
+  test.each(actions)("POST %s", async (path) => {
     const { join, post } = await startGame();
     const { cookie } = await join(1);
     const headers = { Cookie: cookie, Origin: "https://gs-2.play.example.com" };
     expect((await post(path, {}, headers)).status).toBe(403);
   });
 
-  test("GET /events", async () => {
+  test.each([
+    ["with fetch", { Origin: "https://gs-2.play.example.com" }],
+    // Browsers send no Origin for images.
+    ["as an image", { "Sec-Fetch-Site": "same-site" }],
+  ])("GET /events %s", async (_, headers) => {
     const { join, address } = await startGame();
     const { cookie } = await join(1);
-    const headers = { Cookie: cookie, Origin: "https://gs-2.play.example.com" };
-    expect((await fetch(`${address}/events`, { headers })).status).toBe(403);
+    const response = await fetch(`${address}/events?page=1`, {
+      headers: { Cookie: cookie, ...headers },
+    });
+    expect(response.status).toBe(403);
   });
 });
 
